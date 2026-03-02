@@ -1,59 +1,32 @@
-# RhFrontend
+# Sistema de Gestión de Talento
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.5.
+## 📌 Descripción del Proyecto
+Aplicación Full-Stack desarrollada para la prueba técnica de gestión de empleados. El sistema permite realizar operaciones CRUD y calcular en tiempo real las proyecciones de **Aguinaldo** y **Prima Vacacional** basándose en la Ley Federal del Trabajo.
 
-## Development server
+## 🏗️ Arquitectura y Decisiones Técnicas
 
-To start a local development server, run:
+### Backend (Java / Spring Boot)
+* **Arquitectura en Capas:** Se implementó el Principio de Responsabilidad Única separando la lógica HTTP (`EmpleadoController`) de la lógica de negocio y cálculos matemáticos (`EmpleadoService`).
+* **Borrado Lógico:** Para mantener la integridad referencial y el historial financiero de la empresa, la eliminación de un empleado no ejecuta un `DELETE` en la base de datos, sino un `UPDATE` (cambio de estado `activo = false`).
+* **Precisión:** Se eligió Java por su tipado fuerte, garantizando precisión en los cálculos financieros (salarios y prestaciones).
 
-```bash
-ng serve
-```
+### Frontend (Angular)
+* **Estado Reactivo:** Implementación de `Signals` de Angular para lograr actualizaciones automaticas. Esto permite que el cálculo de prestaciones se refleje instantáneamente sin recargar la página.
+* **UX/UI:** Diseño responsivo con Bootstrap, incluyendo validación visual de formularios para evitar el registro de datos vacíos o salarios en cero.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Base de Datos
+* **PostgreSQL:** Conexión nativa a través de Spring Data JPA.
 
-## Code scaffolding
+## 🚀 Cómo ejecutar el proyecto
+1. Clonar el repositorio.
+2. Configurar las credenciales de PostgreSQL en `application.properties`:
+   - `spring.datasource.url=jdbc:postgresql://localhost:5432/tu_base_de_datos`
+   - `spring.datasource.username=tu_usuario`
+   - `spring.datasource.password=tu_password`
+3. Ejecutar el Backend desde el IDE (o usando Maven).
+4. En la carpeta del Frontend, ejecutar `npm install` y luego `ng serve`.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 🔮 Futuras Mejoras y Calidad de Código
+Si este proyecto escalara a un entorno de producción, las siguientes fases incluirían:
+* **Análisis Estático:** Integración de **ESLint** en Angular y **SonarQube** en Spring Boot para unificar el estilo de código del equipo y prevenir vulnerabilidades.
+* **Pruebas Automatizadas:** Implementación de JUnit para blindar las fórmulas matemáticas del Aguinaldo ante futuros cambios en la ley.

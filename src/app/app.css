@@ -1,0 +1,150 @@
+/* Escala de diseño optimizada*/
+:host {
+  --bg-dark: #121212;
+  --card-dark: #1e1e1e;
+  --input-dark: #2a2a2a;
+  --accent-blue: #0d6efd;
+  --accent-green: #198754;
+  
+  /* Aumentamos el tamaño de fuente base */
+  font-size: 1.1rem; 
+}
+
+/* Forzar cursor de manita en los campos de fecha */
+input[type="date"] {
+  cursor: pointer !important;
+}
+
+/* Inputs y Botones con más "cuerpo" */
+.form-control, 
+.input-group-text {
+  background-color: var(--input-dark) !important;
+  border: 1px solid #333 !important;
+  color: white !important;
+  /* Aumentamos el padding para que se vean más grandes*/
+  padding: 0.8rem 1.2rem !important; 
+  font-size: 1rem;
+}
+
+.btn {
+  padding: 0.7rem 1.5rem;
+  font-weight: 600;
+}
+
+/* Quitar el borde azul por defecto */
+input:focus {
+  box-shadow: none !important;
+  border-color: var(--accent-blue) !important;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: #e0e0e0;
+}
+
+/* Tarjetas más espaciosas */
+.card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.card-body {
+  padding: 2rem !important; /* Más espacio interno en el formulario */
+}
+
+.card-header {
+  padding: 1.2rem 1.5rem !important;
+}
+
+.header-blue {
+  background: linear-gradient(90deg, #0d6efd, #0043a8);
+}
+
+.bg-dark-input::placeholder { color: #666; }
+
+.avatar-circle {
+  width: 48px;
+  height: 48px;
+  background: #2a2a2a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #0d6efd;
+  border: 1px solid #333;
+  font-size: 1.2rem;
+}
+
+.text-salary {
+  color: #4ade80; 
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.btn-action {
+  width: 38px; 
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  margin: 0 4px;
+  font-size: 1.1rem;
+}
+
+.table th, 
+.table td {
+  padding: 1.2rem 1rem !important;
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+.bi {
+  vertical-align: middle;
+}
+
+.form-control::placeholder {
+    color: #a0a0a0 !important;
+    opacity: 1; 
+}
+
+.table-scroll-container {
+    max-height: 520px; 
+    overflow-y: auto;  
+    border-radius: 0 0 12px 12px;
+}
+
+.table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #000000 !important;
+    border-bottom: 2px solid #333 !important;
+}
+
+.table-scroll-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.table-scroll-container::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 10px;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-blue);
+}
+
+.borde-rojo-puro {
+    border: 2px solid #dc3545 !important;
+    box-shadow: none !important;
+}
